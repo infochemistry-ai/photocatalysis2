@@ -1,0 +1,38 @@
+[project]
+name = "photocatalysis"
+version = "1.0.0"
+description = "Machine learning prediction of photocatalytic dye degradation efficiency of g-C3N4-based materials from synthesis parameters and physicochemical properties"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.13"
+dependencies = [
+    "catboost>=1.2.10",
+    "joblib>=1.5.3",
+    "matplotlib>=3.11.0",
+    "numpy>=2.4.6",
+    "openpyxl>=3.1.5",
+    "pandas>=3.0.3",
+    "scikit-learn>=1.9.0",
+    "shap>=0.48",
+    "lime>=0.2.0.1",
+    "pyyaml>=6.0",
+    "streamlit>=1.59.1",
+    "xgboost>=3.3.0",
+]
+
+[project.scripts]
+photocatalysis-train = "photocatalysis.final:main"
+photocatalysis-figures = "photocatalysis.final:figures_main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/photocatalysis"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "ruff>=0.15.22",
+]

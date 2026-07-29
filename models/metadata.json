@@ -1,0 +1,80 @@
+{
+  "model": "Weighted voting (CatBoost + Extra Trees + 2x XGBoost)",
+  "preprocessing": "full enriched features; one-hot + log1p for sklearn members, native categoricals for CatBoost",
+  "input": "full",
+  "blend_weights": {
+    "cbn": 1.0,
+    "et": 1.0,
+    "xgb": 2.0,
+    "ref_xgb": 2.0
+  },
+  "params": {
+    "CatBoost native": {
+      "iterations": 1000
+    },
+    "Extra Trees": {
+      "n_estimators": 500,
+      "max_features": "sqrt"
+    },
+    "XGBoost default": {
+      "n_estimators": 600,
+      "learning_rate": 0.05,
+      "max_depth": 5,
+      "subsample": 0.9,
+      "colsample_bytree": 0.9,
+      "reg_lambda": 1.0
+    },
+    "XGBoost tuned": {
+      "n_estimators": 542,
+      "max_depth": 7,
+      "learning_rate": 0.10912939403104123,
+      "subsample": 0.638664261534051,
+      "colsample_bytree": 0.777712709397209,
+      "reg_lambda": 0.01351825772315404
+    }
+  },
+  "metrics": {
+    "MAE": 5.65334006564521,
+    "MSE": 45.49284655731583,
+    "RMSE": 6.744838512323021,
+    "R2": 0.8751108102392652
+  },
+  "robust_cv": {
+    "R2 (5x5 CV)": 0.8449857112151604,
+    "R2 std": 0.05578698299145528,
+    "MAE (5x5 CV)": 6.837647967879081,
+    "R2 (GroupKFold)": -0.38588841648091443,
+    "MAE (GroupKFold)": 16.692826787935115
+  },
+  "cv_seed_stability": "R2 0.826 +- 0.014, MAE 6.92 +- 0.13 across fold seeds {42, 1..9}",
+  "random_state": 42,
+  "test_size": 0.2,
+  "n_samples": 158,
+  "features": [
+    "Precursor",
+    "Precursor modifier",
+    "Additive",
+    "Additive type",
+    "Data source",
+    "Dye",
+    "Light type",
+    "Additive content [wt%]",
+    "Synthesis temperature [\u00b0C]",
+    "Heating rate [\u00b0C/min]",
+    "Synthesis time [h]",
+    "XRD1 2theta",
+    "XRD2 2theta",
+    "SBET [m^2/g]",
+    "Band gap [eV]",
+    "Photodegradation time [min]",
+    "Absorption edge [nm]",
+    "XRD2 shift [deg]",
+    "Has additive",
+    "Temp x time",
+    "Dye concentration [mg/L]",
+    "Catalyst dosage [g/L]",
+    "Irradiation time [min]",
+    "Dye adsorption [%]",
+    "Porosity volume [cm^3/g]"
+  ]
+}

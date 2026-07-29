@@ -1,0 +1,23 @@
+study;dye;dye_concentration_mg_L;catalyst_dosage_g_L;light_type;irradiation_time_min
+10.1016/j.jwpe.2020.101804;RhB;10.0;;Xe lamp;45.0
+10.1016/j.jtice.2020.09.019;RhB;20.0;0.1;Xe lamp;70.0
+10.1016/j.apcatb.2016.01.013;MO;10.0;1.25;Xe lamp;240.0
+10.1007/s11356-021-14308-4;RhB;;;visible (unspecified);
+10.1016/j.jwpe.2020.101141;RhB;;;sunlight;
+10.1016/j.jpcs.2020.109900;RhB;;;visible (unspecified);
+10.1016/j.diamond.2022.109418;RhB;;;visible (unspecified);
+10.1557/s43578-021-00203-8;MB;;;visible (unspecified);120.0
+10.3390/chemistry8050056;RhB;5.0;0.4;Xe lamp;80.0
+10.1007/s11664-023-10387-w;RhB;;;visible (unspecified);
+10.1016/j.apcatb.2012.09.031;RhB;;;visible (unspecified);
+10.1007/s11356-024-34073-4;RhB;5.0;0.15;visible (unspecified);100.0
+10.1016/j.colsurfa.2020.125780;RhB;;;solar simulator;90.0
+10.1016/j.apsusc.2017.11.280;RhB;;;visible (unspecified);
+10.1016/j.colsurfa.2022.128288;RhB;;;visible (unspecified);
+10.1002/aenm.201701503;;;;;
+10.1016/j.apsadv.2024.100647;RhB;20.0;0.4;visible (unspecified);60.0
+10.1016/j.mssp.2019.04.040;MB;20.0;;sunlight;
+10.1016/j.jece.2019.103035;RhB;;;LED;30.0
+10.1016/j.inoche.2020.108047;RhB;;;visible (unspecified);
+10.1016/j.poly.2019.04.036;RhB;10.0;;visible (unspecified);40.0
+own-experiments;;;;;

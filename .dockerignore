@@ -1,0 +1,16 @@
+.git
+.gitignore
+.venv
+.claude
+.idea
+.vscode
+__pycache__
+*.py[cod]
+*.egg-info
+.pytest_cache
+.ruff_cache
+.DS_Store
+tests/
+Dockerfile
+.dockerignore
+catboost_info/

@@ -1,0 +1,55 @@
+# Experiment configuration.
+#
+# Every tunable of the training pipeline lives here so that experiments do
+# not require touching the source code. Delete models/ and reports/figures/,
+# edit the values below and rerun `uv run photocatalysis-train` to obtain a
+# new model and a new set of publication figures.
+
+# Randomness: seeds every model, the train/test split and all CV folds.
+random_state: 42
+test_size: 0.2
+
+# Weighted voting ensemble.
+ensemble:
+  weights:
+    cbn: 1.0      # CatBoost, native categorical handling
+    et: 1.0       # Extra Trees
+    xgb: 2.0      # XGBoost, default configuration
+    ref_xgb: 2.0  # XGBoost, tuned configuration (frozen)
+  catboost:
+    iterations: 1000
+  extra_trees:
+    n_estimators: 500
+    max_features: sqrt
+  xgb_default:
+    n_estimators: 600
+    learning_rate: 0.05
+    max_depth: 5
+    subsample: 0.9
+    colsample_bytree: 0.9
+    reg_lambda: 1.0
+  xgb_tuned:
+    n_estimators: 542
+    max_depth: 7
+    learning_rate: 0.10912939403104123
+    subsample: 0.638664261534051
+    colsample_bytree: 0.777712709397209
+    reg_lambda: 0.01351825772315404
+
+# Cross-validation protocol.
+evaluation:
+  n_splits: 5
+  n_repeats: 5
+
+# Figure generation (SHAP/LIME are sampling-based; the seeds above fix them).
+figures:
+  shap_nsamples: 100        # model evaluations per explained sample
+  shap_background_size: 12  # background points for KernelExplainer
+  lime_num_samples: 1000    # perturbations per explained sample
+  top_features: 10          # features shown in SHAP/LIME panels
+  corr_features: 10         # rows of the correlation matrix, the target
+                            # included (features ranked by |correlation|
+                            # with the target)
+  corr_min_coverage: 0.5    # exclude features measured on <50% of samples
+  corr_dedupe_threshold: 0.95  # drop near-duplicate features (|r| above this),
+                               # preferring measured over derived ones
