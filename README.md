@@ -34,16 +34,21 @@ The final model is a **weighted voting ensemble of four tree models** — CatBoo
 │   └── combined_dataset.csv      # merged modelling table (built by the pipeline)
 ├── models/                       # trained model + training metadata
 ├── reports/figures/              # publication figures
-├── src/photocatalysis/
-│   ├── config.py                 # paths, feature lists, RANDOM_STATE
-│   ├── data.py                   # loading, cleaning, merging of both sources
-│   ├── enrich.py                 # derived physics features + condition merge
-│   ├── preprocessing.py          # one-hot / imputation / log1p pipelines
-│   ├── models.py                 # sklearn-compatible CatBoost wrapper
-│   ├── evaluation.py             # repeated K-fold + GroupKFold protocol
-│   ├── plots.py                  # regression figure
-│   ├── figures.py                # correlation / SHAP / LIME / combined panel
-│   └── final.py                  # final ensemble + CLI entry points
+├── src/
+│   ├── photocatalysis/
+│   │   ├── config.py             # paths, feature lists, RANDOM_STATE
+│   │   ├── data.py               # loading, cleaning, merging of both sources
+│   │   ├── enrich.py             # derived physics features + condition merge
+│   │   ├── preprocessing.py      # one-hot / imputation / log1p pipelines
+│   │   ├── models.py             # sklearn-compatible CatBoost wrapper
+│   │   ├── evaluation.py         # repeated K-fold + GroupKFold protocol
+│   │   ├── plots.py              # regression figure
+│   │   ├── figures.py            # correlation / SHAP / LIME / combined panel
+│   │   └── final.py              # final ensemble + CLI entry points
+│   ├── KMR_iiwa_14/
+│   │   ├── KMR_Server/           # KMR platform software
+│   │   └── LBR_Сlient/           # LBR iiwa 14 manipulator software
+│   └── raspberry_pi/             # opencv processing and coordinates transformation
 └── tests/                        # pytest suite
 ```
 
