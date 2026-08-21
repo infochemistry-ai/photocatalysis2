@@ -1,6 +1,11 @@
-import cv2
+import os
 import time
 
+import cv2
+
+
+# cv2.imwrite() fails silently if the target directory is missing.
+os.makedirs('calibration_images', exist_ok=True)
 
 cv2.namedWindow('Camera image')
 cv2.moveWindow('Camera image', 0, 0)

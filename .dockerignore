@@ -14,3 +14,7 @@ tests/
 Dockerfile
 .dockerignore
 catboost_info/
+
+# Robot / Raspberry Pi sources are not part of the web app.
+src/KMR_iiwa_14/
+src/raspberry_pi/

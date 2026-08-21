@@ -1,0 +1,13 @@
+# Vision node running on the Raspberry Pi 4 (ArUco detection + MQTT bridge).
+#
+# The pins matter: this code uses the pre-4.7 OpenCV ArUco API
+# (DetectorParameters_create, estimatePoseSingleMarkers, drawAxis) and the
+# paho-mqtt 1.x callback signatures, both of which were removed upstream.
+#
+#   python -m pip install -r requirements.txt
+#   python main_raspberry.py
+
+opencv-contrib-python==4.6.0.66
+paho-mqtt==1.6.1
+numpy==1.26.4
+scipy==1.11.4

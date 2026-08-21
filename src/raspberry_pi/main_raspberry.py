@@ -4,7 +4,9 @@
 3. About PatternPos and CornerRefineMethod: https://docs.opencv.org/3.4/d9/d6a/group__aruco.html#gafce26321f39d331bc12032a72b90eda6
 """
 
-from math import radians, degrees
+from math import radians
+from pathlib import Path
+
 import numpy as np
 import cv2
 import cv2.aruco as aruco
@@ -77,7 +79,8 @@ client.on_message = on_message
 client.subscribe("data/coordsFromCamera", qos=2)
 client.subscribe("data/transformCoords", qos=2)
 
-with open('matrix_distortion_logitech_c920.npy', 'rb') as f:
+calibration_file = Path(__file__).with_name('matrix_distortion_logitech_c920.npy')
+with open(calibration_file, 'rb') as f:
     camera_matrix = np.load(f)
     camera_distortion = np.load(f)
 
@@ -90,26 +93,27 @@ cap.set(cv2.CAP_PROP_FRAME_HEIGHT, height)
 cap.set(cv2.CAP_PROP_FPS, 30)
 
 marker_id = 0
-marker_size = 30 #[мм]
+marker_size = 30  # [mm]
 aruco_dict = aruco.getPredefinedDictionary(aruco.DICT_4X4_100)
 arucoParams = cv2.aruco.DetectorParameters_create()
 arucoParams.cornerRefinementMethod = aruco.CORNER_REFINE_NONE
 
 flange_coords = []
-coords_from_cam = []
 flag_send_transform_coords = False
 flag_send_coords_from_camera = False
 dict_marker_center_coords = {}
 np.set_printoptions(suppress=True)  # Suppress e in float numbers
-count = 0
 dx_pixel = -50
 dy_pixel = -5
 
 
+client.loop_start()
+
 while True:
-    count += 1
-    client.loop_start()
-    _, frame = cap.read()
+    ret, frame = cap.read()
+    if not ret:
+        print('Failed to grab a frame from the camera')
+        continue
     gray_frame = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
     corners, ids, _ = aruco.detectMarkers(gray_frame, aruco_dict, parameters=arucoParams, cameraMatrix=camera_matrix, distCoeff=camera_distortion) #corners -- coordinates of marker corners in pixels
     rvecs, tvecs, _ = aruco.estimatePoseSingleMarkers(corners, marker_size, camera_matrix, camera_distortion)
@@ -154,11 +158,11 @@ while True:
         publish_coordinates("state/coordsFromCamera", marker_id)
         flag_send_coords_from_camera = False
 
-    flag = False
     cv2.imshow('Frame', frame)
     key = cv2.waitKey(1) & 0xFF
     if key == ord('q'):
         break
 
+client.loop_stop()
 cap.release()
 cv2.destroyAllWindows()

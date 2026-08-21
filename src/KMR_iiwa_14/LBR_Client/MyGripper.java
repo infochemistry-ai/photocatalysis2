@@ -12,17 +12,17 @@ public class MyGripper {
 	private static long time;
 	
 	public static int getAngle() {
-		angle = MQTT.data_gripepr_angle;
+		angle = MQTT.data_gripper_angle;
 		return angle;
 	}
 	
 	
 	public static void gripperAction(int angle, ITaskLogger _log, IApplicationControl getAplControl) {
 		try {
-			MQTT.data_gripepr_angle = 0;
+			MQTT.data_gripper_angle = 0;
 			MQTT.publish("data/gripper/rotate", String.valueOf(angle));
 			time = System.currentTimeMillis();
-			while (MQTT.data_gripepr_angle != angle) {
+			while (MQTT.data_gripper_angle != angle) {
 				if ((System.currentTimeMillis() - time) / 1000 >= 2) {
 					_log.info("Unsuccessful action gripper into " + String.valueOf(angle));
 					_log.info("Try to move gripper into " + String.valueOf(angle) + " ...");
@@ -44,11 +44,11 @@ public class MyGripper {
 		try {
 			MQTT.publish("data/gripper/rotate", Integer.toString(angle));
 			ThreadUtil.milliSleep(500);			
-			if (MQTT.data_gripepr_angle == angle) {
+			if (MQTT.data_gripper_angle == angle) {
 				_log.info("Successful action gripper into " + String.valueOf(angle));
 			} else {
 				_log.info("Unsuccessful action gripper into " + String.valueOf(angle));
-				while (MQTT.data_gripepr_angle != angle) {
+				while (MQTT.data_gripper_angle != angle) {
 					MQTT.publish("data/gripper/rotate", Integer.toString(angle));
 					_log.info("Try to move gripper into " + String.valueOf(angle) + " ...");
 					ThreadUtil.milliSleep(3000);	

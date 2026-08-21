@@ -47,8 +47,9 @@ The final model is a **weighted voting ensemble of four tree models** — CatBoo
 │   │   └── final.py              # final ensemble + CLI entry points
 │   ├── KMR_iiwa_14/
 │   │   ├── KMR_Server/           # KMR platform software
-│   │   └── LBR_Сlient/           # LBR iiwa 14 manipulator software
-│   └── raspberry_pi/             # opencv processing and coordinates transformation
+│   │   └── LBR_Client/           # LBR iiwa 14 manipulator software
+│   └── raspberry_pi/             # ArUco detection and coordinate transformation
+│       └── requirements.txt      # pinned deps for the Raspberry Pi node
 └── tests/                        # pytest suite
 ```
 
@@ -72,7 +73,7 @@ uv run photocatalysis-train --no-figures # train and store the model only
 uv run photocatalysis-figures            # regenerate figures from the stored model
 ```
 
-The full run rebuilds `data/combined_dataset.csv` from the source spreadsheets, trains the ensemble, evaluates it with the full protocol (5×5 repeated K-fold, group-aware K-fold over source articles, 20 % hold-out), stores `models/best_model.joblib` + `models/metadata.json` and writes five publication figures to `reports/figures/`: the correlation matrix, the test-set regression plot, the SHAP beeswarm summary, the LIME feature importance and the combined 2×2 panel (`combined_figure.png`). Deleting `models/` and `reports/figures/` and rerunning the command reproduces all of them.
+The full run rebuilds `data/combined_dataset.csv` from the source spreadsheets, trains the ensemble, evaluates it with the full protocol (5×5 repeated K-fold, group-aware K-fold over source articles, 20 % hold-out), stores `models/best_model.joblib` + `models/metadata.json` and writes the publication figures to `reports/figures/`: the correlation matrix, the test-set regression plot, the SHAP beeswarm summary and the LIME feature importance, plus the two composite panels used in the article (`figure_data_model.png`, `figure_interpretation.png`) and the web interface panel. Deleting `models/` and `reports/figures/` and rerunning the command reproduces all of them.
 
 ### Experiment configuration
 
@@ -100,6 +101,20 @@ The container serves the web application at `http://localhost:8501` using the tr
 ```bash
 uv run ruff check .
 uv run pytest
+```
+
+## Robot code
+
+The self-driving laboratory that produced the in-house measurements is included for reference.
+
+- `src/KMR_iiwa_14/` — KUKA Sunrise Java sources for the KMR mobile platform (`KMR_Server/`, package `ItmoInfochemLab`) and the LBR iiwa 14 manipulator (`LBR_Client/`, package `photocatalysis`).
+- `src/raspberry_pi/` — ArUco marker detection and camera-to-robot coordinate transformation running on a Raspberry Pi 4, publishing marker poses to the same broker.
+
+Broker URL and credentials are placeholders in the sources and must be set for your own installation. The Raspberry Pi node targets the pre-4.7 OpenCV ArUco API and paho-mqtt 1.x, so install its pinned dependencies separately:
+
+```bash
+python -m pip install -r src/raspberry_pi/requirements.txt
+python src/raspberry_pi/main_raspberry.py
 ```
 
 ## Data

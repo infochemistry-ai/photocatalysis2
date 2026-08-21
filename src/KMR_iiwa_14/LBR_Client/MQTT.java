@@ -18,7 +18,7 @@ public class MQTT {
     private static String username = "broker_name";
     private static String password = "broker_password";
     public static String data_str;
-    public static int data_gripepr_angle;
+    public static int data_gripper_angle;
     public static String stateLockStr;
     public static String stateRegulatorStr;
     public static String stateFumeCupboardDoor;
@@ -57,7 +57,7 @@ public class MQTT {
 
                 if (topic.contains("state/gripper/rotate")) {
                 	data_str = data_str.substring(9, data_str.length());
-                	data_gripepr_angle = Integer.parseInt(data_str);
+                	data_gripper_angle = Integer.parseInt(data_str);
                 }
                 if (topic.contains("state/transformCoords")) {
                 	if (data_str.equals("Marker coordinates with given ID not found")) {

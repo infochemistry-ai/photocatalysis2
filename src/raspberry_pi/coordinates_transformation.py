@@ -1,7 +1,6 @@
 import numpy as np
 from numpy.linalg import multi_dot
 from scipy.spatial.transform import Rotation
-from math import degrees, radians, pi
 
 
 np.set_printoptions(suppress=True)
