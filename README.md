@@ -132,6 +132,10 @@ Every source of randomness is pinned to `RANDOM_STATE = 42` (`src/photocatalysis
 
 The honest limit of the model is also documented: group-aware cross-validation, in which entire unseen source articles are held out, yields R² near zero — photodegradation efficiencies reported by different laboratories are measured under partially unrecorded test conditions, which motivates standardized measurement protocols.
 
+## 3D models
+
+In the `3D CAD models` directory you can find assemblies' models of the main auxiliary devices (gripper, clamping device, volume changing device, lightproof chamber) and various stands in .STEP format.
+
 ## License
 
 The code is distributed under the [MIT license](LICENSE).
